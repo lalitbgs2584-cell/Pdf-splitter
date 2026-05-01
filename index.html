@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Splitter — Extract Pages with Precision</title>
+    <meta name="description" content="Split and extract pages from any PDF file instantly in your browser. No upload needed.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ── SIDEBAR ────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="9" y1="13" x2="15" y2="13"/>
+                    <line x1="9" y1="17" x2="13" y2="17"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="brand-title">PDF Splitter</h1>
+                <p class="brand-sub">Extract with precision</p>
+            </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Upload Zone -->
+        <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+            <div class="upload-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 16 12 12 8 16"/>
+                    <line x1="12" y1="12" x2="12" y2="21"/>
+                    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/>
+                </svg>
+            </div>
+            <p class="upload-label">Drop PDF here</p>
+            <p class="upload-sub">or click to browse</p>
+        </div>
+        <input type="file" id="file-input" accept="application/pdf">
+
+        <!-- File Info -->
+        <div class="file-chip" id="file-chip" style="display:none;">
+            <div class="file-chip-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                </svg>
+            </div>
+            <div class="file-chip-info">
+                <span class="file-chip-name" id="file-chip-name">—</span>
+                <span class="file-chip-size" id="file-chip-size">—</span>
+            </div>
+            <button class="file-chip-clear" id="clear-file-btn" title="Remove file">✕</button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Page Range -->
+        <div class="field-group">
+            <label for="range" class="field-label">Page Range</label>
+            <input type="text" id="range" class="field-input" placeholder="e.g. 1-3, 5, 8-10" autocomplete="off">
+            <p class="field-hint">Separate ranges with commas. Type the pages you want to extract.</p>
+        </div>
+
+        <!-- Selection Stats -->
+        <div class="stats-row" id="stats-row" style="display:none;">
+            <div class="stat-chip">
+                <span class="stat-val" id="stat-total">0</span>
+                <span class="stat-lbl">Total</span>
+            </div>
+            <div class="stat-chip accent">
+                <span class="stat-val" id="stat-selected">0</span>
+                <span class="stat-lbl">Selected</span>
+            </div>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- Actions -->
+        <div class="action-stack">
+            <button id="split-btn" class="btn btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+                    <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+                </svg>
+                Execute Split
+            </button>
+            <button id="download-btn" class="btn btn-secondary" style="display:none;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7,10 12,15 17,10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Download PDF
+            </button>
+            <button id="reset-btn" class="btn btn-ghost">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <polyline points="1 4 1 10 7 10"/>
+                    <path d="M3.51 15a9 9 0 1 0 .49-4.5"/>
+                </svg>
+                Reset
+            </button>
+        </div>
+
+        <div class="sidebar-footer">
+            <span>All processing is done locally in your browser.</span>
+        </div>
+    </aside>
+
+    <!-- ── PREVIEW PANEL ────────────────────────────────────── -->
+    <main class="preview-main" id="preview-main">
+
+        <!-- Empty state -->
+        <div class="empty-state" id="empty-state">
+            <div class="empty-icon">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14,2 14,8 20,8"/>
+                    <line x1="9" y1="13" x2="15" y2="13"/>
+                    <line x1="9" y1="17" x2="13" y2="17"/>
+                </svg>
+            </div>
+            <h2 class="empty-title">No PDF loaded</h2>
+            <p class="empty-sub">Upload a PDF from the sidebar to preview all pages here.</p>
+        </div>
+
+        <!-- Preview header bar -->
+        <div class="preview-topbar" id="preview-topbar" style="display:none;">
+            <div class="preview-topbar-left">
+                <span class="topbar-label">Preview</span>
+                <span class="topbar-badge" id="topbar-badge">0 pages</span>
+            </div>
+            <div class="preview-topbar-right">
+                <span class="topbar-filename" id="topbar-filename"></span>
+            </div>
+        </div>
+
+        <!-- Native PDF viewer -->
+        <iframe
+            id="pdf-viewer"
+            class="pdf-viewer"
+            title="PDF Preview"
+            style="display:none;"
+        ></iframe>
+
+    </main>
+
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
